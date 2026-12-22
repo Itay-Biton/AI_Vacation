@@ -18,9 +18,17 @@
     "web-vitals": "^2.1.4"
   },
   "overrides": {
+    "brace-expansion@^1.0.0": "^1.1.22",
+    "brace-expansion@^2.0.0": "^2.1.8",
+    "compression": "^1.8.2",
     "cross-spawn": "^7.1.2",
+    "domutils": "^4.1.2",
+    "express": "^4.22.3",
+    "follow-redirects": "^1.16.3",
+    "form-data": "^3.0.4",
     "http-proxy-middleware": "^2.0.12",
     "node-forge": "^1.4.5",
+    "proxy-addr": "^2.0.8",
     "webpack-dev-middleware": "^7.4.6",
     "websocket-driver": "^0.8.3"
   },
