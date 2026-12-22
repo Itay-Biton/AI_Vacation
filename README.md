@@ -1,7 +1,7 @@
 
 # AI_Vacation
 
-AI_Vacation is a web application that generates a 3-day trip plan using AI. Users can enter a desired location and mode of transport (bike or car), and the app provides a complete trip plan including routes, waypoints, a map, and an AI-generated image representing the location. The project consists of a React-based frontend and a Node.js backend using Express and MongoDB.
+AI_Vacation is a web application that generates a 3-day trip plan using AI. Users can enter a desired location and mode of transport (bike or car), and the app provides a complete trip plan including routes, waypoints, a map, and an AI-generated image representing the location. The project consists of a React-based frontend and a Node.js backend using Express.
 
 ### [Link to actual site](https://ai-vacation.vercel.app)
 
@@ -10,7 +10,6 @@ AI_Vacation is a web application that generates a 3-day trip plan using AI. User
 - **AI-generated images**: Automatically generate a representative image of the location using the StableHorde API.
 - **Route mapping**: View waypoints and routes for the trip on an interactive map using Leaflet.
 - **Trip data**: Get day-by-day details for the trip, including stops and treks, generated with the Groq API.
-- **Database integration**: Store trip data and images in MongoDB for future retrieval.
 
 ## Purpose
 This project helps travelers plan a 3-day trip to a destination of their choice, providing:
@@ -30,7 +29,6 @@ This project helps travelers plan a 3-day trip to a destination of their choice,
   
 ### Backend (Server)
 - **Node.js & Express**: For handling server-side logic.
-- **MongoDB**: For storing trip data and images.
 
 ## APIs Used
 - **StableHorde API**: Generates images representing the location.
@@ -40,7 +38,6 @@ This project helps travelers plan a 3-day trip to a destination of their choice,
 ## Installation
 ### Prerequisites
 - Node.js
-- MongoDB
 - A StableHorde API key and Groq API key.
 
 ### Steps

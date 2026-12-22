@@ -3,16 +3,6 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 const axios = require('axios');
 const Groq = require("groq-sdk");
-const mongoose = require('mongoose');
-
-// make sure to do: export MONGODB_URI=<your-uri>
-mongoose.connect(process.env.MONGODB_URI)
-const db = mongoose.connection;
-db.on('error', console.error.bind(console, 'connection error:'));
-db.once('open', function () {
-    console.log("Connection Successful!");
-});
-
 const app = express();
 // make sure to do: export GROQ_API_KEY=<api-key>
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
@@ -42,7 +32,7 @@ app.get('/health', (req, res) => {
 });
 
 app.get('/generate-image', async (req, res) => {
-    const { country, tripId } = req.query;
+    const { country } = req.query;
 
     try {
         const imageId = await generateImage(country);
@@ -66,7 +56,6 @@ app.get('/generate-image', async (req, res) => {
                         await new Promise((resolve) => setTimeout(resolve, 5000));
                     }
                 }
-                updateTripWithImage(tripId, imageUrl)
                 res.write(`data: ${JSON.stringify({ imageUrl })}\n\n`);
                 res.end();
             }
@@ -83,17 +72,9 @@ app.post('/generate-route', async (req, res) => {
     const { country, travelType } = req.body;
   
     try {
-        let id = 0
         const routeData = await getRoute(country, travelType);
-        const Trip = mongoose.model('Trip', mongooseTripSchema, 'Trips');
-        await new Trip(routeData).save()
-            .then(trip => {
-                console.log("Trip to "+ trip.Country + " saved to Trips collection.")
-                id = trip._id
-            })
-            .catch(err => console.error(err));
         const responseData = {
-            tripId: id,
+            tripId: null,
             ...routeData
         };
         res.json(responseData);
@@ -229,26 +210,6 @@ async function getRoute(country, travelType) {
 
 /*
  * 
- * Mongo helper functions 
- * 
- */
-
-const updateTripWithImage = async (tripId, imageUrl) => {
-    try {
-        const Trip = mongoose.model('Trip', mongooseTripSchema, 'Trips');
-        await Trip.findByIdAndUpdate(
-            tripId, 
-            { imageUrl: imageUrl },
-            { new: true } 
-        );
-        console.log("Updated trip with image");
-    } catch (err) {
-        console.error("Error updating trip with image:", err);
-    }
-};
-
-/*
- * 
  *  Data schemas:
  * 
  */
@@ -306,42 +267,6 @@ const routeSchema = {
         dayRecap: { type:"string" }
     }
 }
-
-// Sub-schema for Waypoints
-const waypointSchema = new mongoose.Schema({
-    name: { type: String },
-    hasTrek: { type: Boolean },
-    trekDetails: { type: String },
-    information: { type: String },
-    position: {
-        type: [Number],
-        validate: [arrayLimit, 'Position array should have exactly 2 numbers']
-    }
-});
-
-// Custom validation function for the position array
-function arrayLimit(val) {
-    return val.length === 2;
-}
-
-// Sub-schema for a Day
-const daySchema = new mongoose.Schema({
-    waypoints: [waypointSchema],
-    dailyDistance: { type: Number },
-    dayRecap: { type: String }
-});
-
-// Main Schema for the Route
-const mongooseTripSchema = new mongoose.Schema({
-    Country: { type: String },
-    travelType: { type: String },
-    TotalDistance: { type: Number },
-    defaultRoute: { type: Boolean },
-    imageUrl: { type: String },
-    Day1: daySchema,
-    Day2: daySchema,
-    Day3: daySchema
-});
 
 const defaultRoute = {
     defaultRoute: true,
